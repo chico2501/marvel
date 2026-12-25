@@ -1,0 +1,11 @@
+$kind: collection
+variables:
+  - key: json_web_token_0hvy
+    secret: true
+    disabled: false
+  - key: accessToken
+    value: ""
+    disabled: false
+  - key: refreshUsado
+    value: ""
+    disabled: false

@@ -1,0 +1,19 @@
+$kind: http-request
+url: '{{baseUrl}}/auth/refresh'
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('o refresh token foi trocado', () => {
+        const novo = pm.cookies.get('refreshToken');
+        pm.expect(novo).to.be.a('string');
+        pm.expect(novo).to.not.eql(pm.collectionVariables.get('refreshUsado'));
+      });
+      // Só guarda se deu certo; o logout vai revogar este token
+      if (pm.response.code === 200) {
+        pm.collectionVariables.set('accessToken', pm.response.json().accessToken);
+        pm.collectionVariables.set('refreshUsado', pm.cookies.get('refreshToken'));
+      }
+    language: text/javascript
+order: 6500
