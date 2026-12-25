@@ -1,0 +1,4 @@
+name: Marvel local
+values:
+  - key: baseUrl
+    value: ''

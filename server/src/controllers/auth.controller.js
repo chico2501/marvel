@@ -1,7 +1,14 @@
-const bcrypt = require('bcryptjs');
+const bcrypt = require('bcrypt');
 
-const User = require('../models/user.model');
-const AppError = require('../utils/appError');
+const User = require('../models/User');
+const AppError = require('../utils/AppError');
+const toPublicUser = require('../utils/toPublicUser');
+
+const {
+  REFRESH_COOKIE_NAME,
+  setRefreshCookie,
+  clearRefreshCookie,
+} = require('../utils/cookies');
 
 const SALT_ROUNDS = 12;
 
@@ -10,17 +17,9 @@ const DUMMY_HASH = bcrypt.hashSync(
   SALT_ROUNDS
 );
 
-const INVALID_CREDENTIALS = 'E-mail ou senja inválidos';
+const INVALID_CREDENTIALS = 'E-mail ou senha inválidos';
 
-function toPublicUser(user) {
-  return {
-    id: user.id,
-    email: user.email,
-    name: user.name,
-    avatarUrl: user.avatarUrl ?? null,
-    emailVerified: user.emailVerified,
-  };
-}
+const tokenService = require('../services/token.service');
 
 async function register(req, res) {
   const { name, email, password } = req.body;
@@ -53,10 +52,58 @@ async function login(req, res) {
     throw new AppError(INVALID_CREDENTIALS, 401);
   }
 
+  const session = await tokenService.issueSession(res, user);
+
+  return res.status(200).json(session);
+}
+
+async function refresh(req, res) {
+  const oldToken = req.cookies[REFRESH_COOKIE_NAME];
+  if (!oldToken) {
+    throw new AppError('Não autenticado.', 401);
+  }
+
+  try {
+    const { user, token } = await tokenService.rotateRefreshToken(oldToken);
+    setRefreshCookie(res, token);
+
+    return res.status(200).json({
+      accessToken: tokenService.signAccessToken(user),
+      user: toPublicUser(user),
+    });
+  } catch (err) {
+    if (err instanceof AppError) {
+      clearRefreshCookie(res);
+    }
+    throw err;
+  }
+}
+
+async function logout(req, res) {
+  const token = req.cookies[REFRESH_COOKIE_NAME];
+  if (token) {
+    await tokenService.revokeRefreshToken(token);
+  }
+
+  clearRefreshCookie(res);
+
+  return res.status(200).end();
+}
+
+async function me(req, res) {
+  const user = await User.findById(req.userid);
+
+  if (!user) {
+    throw new AppError('Não autenticado', 401);
+  }
+
   return res.status(200).json({ user: toPublicUser(user) });
 }
 
 module.exports = {
   register,
   login,
+  refresh,
+  logout,
+  me,
 };
