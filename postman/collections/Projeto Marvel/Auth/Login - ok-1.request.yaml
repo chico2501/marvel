@@ -1,0 +1,19 @@
+$kind: http-request
+name: Login - ok
+url: '{{baseUrl}}/auth/login'
+method: POST
+body:
+  type: json
+  content: "{\r\n  \"email\": \"ana@teste.com\",\r\n  \"password\": \"12345678\"\r\n}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('devolve accessToken', () => {
+        pm.expect(pm.response.json().accessToken).to.be.a('string');
+      });
+      // Guarda os dois tokens para as próximas requisições
+      pm.collectionVariables.set('accessToken', pm.response.json().accessToken);
+      pm.collectionVariables.set('refreshUsado', pm.cookies.get('refreshToken'));
+    language: text/javascript
+order: 4000

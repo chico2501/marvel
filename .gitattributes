@@ -1,0 +1,12 @@
+# Força LF em todos os arquivos de texto, em qualquer máquina,
+# independente do core.autocrlf de cada pessoa.
+* text=auto eol=lf
+
+# Arquivos binários: o git não mexe no conteúdo.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

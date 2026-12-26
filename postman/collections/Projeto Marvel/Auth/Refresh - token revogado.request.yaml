@@ -1,0 +1,15 @@
+$kind: http-request
+url: '{{baseUrl}}/auth/refresh'
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      // Reenvia o token de antes do logout, como faria um ladrão
+      pm.test('havia um token guardado para reenviar', () => {
+        pm.expect(pm.collectionVariables.get('refreshUsado')).to.be.a('string');
+      });
+      pm.test('token revogado é recusado', () => pm.response.to.have.status(401));
+    language: text/javascript
+order: 8192
+headers:
+  Cookie: refreshToken={{refreshUsado}}

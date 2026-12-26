@@ -6,11 +6,12 @@ import './style.scss';
 
 const Footer = ({ selectedComics }) => {
   const [emailInfos, setEmailInfos] = useState({
-    email: 'nos7manjibr@gmail.com',
+    // Valores vêm do .env (fora do Git); veja .env.example.
+    email: process.env.REACT_APP_EMAILJS_RECEIVER,
     name: 'Marvel Prov',
-    templateId: 'template_5nt8bs8',
-    serviceId: 'service_255x17c',
-    userId: 'user_FkySdslmr264r4HF8oD3c',
+    templateId: process.env.REACT_APP_EMAILJS_TEMPLATEID,
+    serviceId: process.env.REACT_APP_EMAILJS_SERVICEID,
+    userId: process.env.REACT_APP_EMAILJS_USERID,
     message: null,
     statusSent: false,
   });
