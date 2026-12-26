@@ -8,7 +8,7 @@ function loginErrorUlr(provider) {
 async function googleCallback(req, res) {
   await issueSession(res, req.user);
 
-  return res.redirect(`${env.FRONTEND_URL}/authcallback`);
+  return res.redirect(`${env.FRONTEND_URL}/auth/callback`);
 }
 
 function redirectOnError(provider) {
