@@ -83,6 +83,13 @@ async function revokeRefreshToken(token) {
   );
 }
 
+async function revokeAllRefreshTokens(userId) {
+  await RefreshToken.updateMany(
+    { user: userId, revokedAt: null },
+    { revokedAt: new Date() }
+  );
+}
+
 async function issueSession(res, user) {
   const { token } = await issueRefreshToken(user);
   setRefreshCookie(res, token);
@@ -95,5 +102,6 @@ module.exports = {
   issueRefreshToken,
   rotateRefreshToken,
   revokeRefreshToken,
+  revokeAllRefreshTokens,
   issueSession,
 };

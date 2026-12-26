@@ -24,9 +24,15 @@ const tokenService = require('../services/token.service');
 async function register(req, res) {
   const { name, email, password } = req.body;
 
-  const alreadyExists = await User.exists({ email });
-  if (alreadyExists) {
-    throw new AppError('E-mail já cadastrado', 409);
+  const existingUser = await User.findOne({ email }).select('+passwordHash');
+
+  if (existingUser) {
+    throw new AppError(
+      existingUser.passwordHash
+        ? 'E-mail já cadastrado'
+        : 'Entre com Google ou Microsft e defina uma senha no seu perfil',
+      409
+    );
   }
 
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
@@ -91,13 +97,37 @@ async function logout(req, res) {
 }
 
 async function me(req, res) {
-  const user = await User.findById(req.userid);
+  const user = await User.findById(req.userid).select('+passwordHash');
 
   if (!user) {
     throw new AppError('Não autenticado', 401);
   }
 
-  return res.status(200).json({ user: toPublicUser(user) });
+  return res.status(200).json({
+    user: {
+      ...toPublicUser(user),
+      hasPassword: Boolean(user.passwordHash),
+      providers: user.providers.map((item) => item.provider),
+    },
+  });
+}
+
+async function setPassword(req, res) {
+  const passwordHash = await bcrypt.hash(req.body.password, SALT_ROUNDS);
+
+  const result = await User.updateOne(
+    {
+      _id: req.userid,
+      passwordHash: { $exists: false },
+    },
+    { passwordHash }
+  );
+
+  if (result.matchedCount === 0) {
+    throw new AppError('Esta conta já tem uma senha', 409);
+  }
+
+  return res.status(204).end();
 }
 
 module.exports = {
@@ -106,4 +136,5 @@ module.exports = {
   refresh,
   logout,
   me,
+  setPassword,
 };

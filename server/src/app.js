@@ -2,6 +2,7 @@ const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const passport = require('passport');
 
 const env = require('./config/env');
 const routes = require('./routes');
@@ -14,6 +15,7 @@ app.use(helmet());
 app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
 app.use(express.json({ limit: '10kb' }));
 app.use(cookieParser());
+app.use(passport.initialize());
 
 app.use(routes);
 

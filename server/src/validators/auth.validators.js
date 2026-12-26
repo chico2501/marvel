@@ -30,4 +30,6 @@ const loginSchema = z.object({
     .min(1, { error: 'Senha é obrigatória' }),
 });
 
-module.exports = { registerSchema, loginSchema };
+const setPasswordSchema = z.object({ password: newPassword });
+
+module.exports = { registerSchema, loginSchema, setPasswordSchema };
