@@ -14,5 +14,10 @@ scripts:
         pm.expect(user.email).to.eql('ana@teste.com');
         pm.expect(user).to.not.have.property('passwordHash');
       });
+      pm.test('informa as formas de login', () => {
+        const { user } = pm.response.json();
+        pm.expect(user.hasPassword).to.eql(true); // a Ana se cadastrou com senha
+        pm.expect(user.providers).to.be.an('array'); // lista de provedores
+      });
     language: text/javascript
 order: 5000
