@@ -1,4 +1,4 @@
 name: Marvel local
 values:
   - key: baseUrl
-    value: ''
+    value: 'http://localhost:3333'

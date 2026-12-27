@@ -19,7 +19,7 @@ async function findOrCreateOAuthUser({
   }
 
   if (!email || !emailVerified) {
-    throw new AppError('E-mail nâo verificado pelo provedor', 403);
+    throw new AppError('E-mail não verificado pelo provedor', 403);
   }
 
   const existingUser = await User.findOne({ email: email.toLowerCase() });

@@ -30,7 +30,7 @@ async function register(req, res) {
     throw new AppError(
       existingUser.passwordHash
         ? 'E-mail já cadastrado'
-        : 'Entre com Google ou Microsft e defina uma senha no seu perfil',
+        : 'Entre com Google ou Microsoft e defina uma senha no seu perfil',
       409
     );
   }
