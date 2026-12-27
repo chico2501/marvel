@@ -8,7 +8,7 @@ const Footer = ({ selectedComics }) => {
   const [emailInfos, setEmailInfos] = useState({
     // Valores vêm do .env (fora do Git); veja .env.example.
     email: process.env.REACT_APP_EMAILJS_RECEIVER,
-    name: 'Marvel Prov',
+    name: 'Projeto LOL',
     templateId: process.env.REACT_APP_EMAILJS_TEMPLATEID,
     serviceId: process.env.REACT_APP_EMAILJS_SERVICEID,
     userId: process.env.REACT_APP_EMAILJS_USERID,
