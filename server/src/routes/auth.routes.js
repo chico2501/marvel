@@ -12,6 +12,8 @@ const {
 
 const {
   googleCallback,
+  microsoftStart,
+  microsoftCallback,
   loginErrorUlr,
   redirectOnError,
 } = require('../controllers/oauth.controller');
@@ -50,6 +52,13 @@ router.get(
   }),
   googleCallback,
   redirectOnError('google')
+);
+
+router.get('/microsoft', microsoftStart, redirectOnError('microsoft'));
+router.get(
+  '/microsoft/callback',
+  microsoftCallback,
+  redirectOnError('microsoft')
 );
 
 module.exports = router;
