@@ -21,7 +21,7 @@ app.use(routes);
 
 app.use((req, res, next) => {
   next(
-    new AppError(`Rota não encontrado - ${req.method} ${req.originalUrl}`, 404)
+    new AppError(`Rota não encontrada - ${req.method} ${req.originalUrl}`, 404)
   );
 });
 

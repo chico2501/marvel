@@ -17,7 +17,7 @@ function requireAuth(req, res, next) {
 
     req.userid = payload.sub;
   } catch {
-    throw new AppError('Token inválida ou expirada.', 401);
+    throw new AppError('Token inválido ou expirado.', 401);
   }
 
   return next();

@@ -1,13 +1,13 @@
 const { z } = require('zod');
 
 const email = z
-  .string()
+  .string({ error: 'E-mail é obrigatório' })
   .trim()
   .toLowerCase()
   .pipe(z.email({ error: 'E-mail inválido' }));
 
 const newPassword = z
-  .string()
+  .string({ error: 'Senha é obrigatória' })
   .min(8, 'Senha precisa ter pelo menos 8 caracteres')
   .refine((value) => Buffer.byteLength(value, 'utf8') <= 72, {
     error: 'Senha precisa ter no máximo 72 bytes',
