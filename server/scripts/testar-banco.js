@@ -11,10 +11,10 @@ async function main() {
   await User.init();
   await RefreshToken.init();
 
-  await RefreshToken.deleteOne({ email: 'teste@marvel.com' });
+  await RefreshToken.deleteOne({ email: 'teste@lol.com' });
 
   const user = await User.create({
-    email: ' Teste@Marvel.com',
+    email: ' Teste@LOL.com',
     name: 'Usuário Teste',
     passwordHash: 'hash-falso-so-para-teste',
   });

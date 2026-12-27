@@ -1,6 +1,6 @@
-# MARVEL COMICS
+# Projeto LOL
 
-Página que faz consulta na API da Marvel.
+Catálogo de campeões do League of Legends. Os dados ficam no MongoDB e são importados com `npm run import:champions`, dentro de `server/`.
 
 ### Tecnologias
 
