@@ -118,7 +118,7 @@ const Home = () => {
   };
 
   return (
-    <div className="container">
+    <div className="flex flex-col items-center pt-[104px]">
       {statusModal.status && (
         <Modal statusModal={statusModal} closeModal={closeModal} />
       )}

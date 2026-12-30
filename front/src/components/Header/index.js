@@ -1,12 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import './style.scss';
 import logo from '../../assets/images/logo.png';
 
 const Header = () => (
-  <header>
+  <header className="fixed z-[1] flex h-[52px] w-full justify-center border-b border-line bg-surface px-[30px]">
     <Link to="/">
-      <img src={logo} alt="Rocketshoes" />
+      <img src={logo} alt="Rocketshoes" className="h-full" />
     </Link>
   </header>
 );

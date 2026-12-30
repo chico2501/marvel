@@ -1,7 +1,6 @@
 /* eslint-disable react/prop-types */
 import React from 'react';
 import Card from '../Card';
-import './style.scss';
 
 const ComicList = ({
   searchResults,
@@ -9,7 +8,7 @@ const ComicList = ({
   handleComic,
   openModal,
 }) => (
-  <ul className="lista">
+  <ul className="flex w-full max-w-[1190px] flex-wrap">
     {searchResults.map((comic) => (
       <Card
         key={comic.id}
