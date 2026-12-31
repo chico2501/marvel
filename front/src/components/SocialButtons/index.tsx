@@ -8,7 +8,7 @@ const linkClasses =
 
 export default function SocialButtons() {
   return (
-    <div>
+    <div className="flex flex-col gap-3">
       <a href={`${API_URL}/auth/google`} className={linkClasses}>
         <FcGoogle size={20} aria-hidden="true" />
         Fazer login com o Google
@@ -21,7 +21,7 @@ export default function SocialButtons() {
           <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
           <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
         </svg>
-        Fazer login com o Microsoft
+        Fazer login com a Microsoft
       </a>
     </div>
   );

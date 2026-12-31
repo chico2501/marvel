@@ -7,7 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import getErrorMessage from '../../utils/getErrorMessage';
 
 function getSsoError(search: string) {
-  switch (new URLSearchParams(search).get('error')) {
+  switch (new URLSearchParams(search).get('erro')) {
     case 'google':
       return 'Não foi possível entrar com o Google. Tente novamente.';
     case 'microsoft':
@@ -76,7 +76,6 @@ export default function Login() {
         autoComplete="current-password"
         value={password}
         onChange={setPassword}
-        minLength={8}
       />
     </AuthLayout>
   );
