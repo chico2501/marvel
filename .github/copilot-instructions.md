@@ -31,5 +31,5 @@ Idioma: mensagens de erro, logs e comentários em **português**. Nomes de vari�
 - Código novo em **TypeScript** (`.tsx` / `.ts`), com tipos para props. Arquivos `.js` antigos continuam funcionando.
 - Rotas com `react-router-dom` **v5** (`Switch`, `Route`, `useHistory`). Não use a API da v6.
 - Chamadas HTTP passam pela instância do axios em `src/services/api.js`.
-- Estilos em SCSS (`sass`). Cada componente fica na sua pasta em `src/components/<Nome>/`.
+- Estilos com **Tailwind CSS 3**, com as classes no `className`. Não crie arquivos SCSS. Cores do projeto ficam em `tailwind.config.js`; `src/styles/output.css` é gerado, não edite. Cada componente fica na sua pasta em `src/components/<Nome>/`.
 - Estado global com Redux + Immer.

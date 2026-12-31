@@ -2,7 +2,6 @@
 /* eslint-disable react/prop-types */
 import React, { useState, useEffect } from 'react';
 import parse from 'html-react-parser';
-import './style.scss';
 
 const Footer = ({ selectedComics }) => {
   const [emailInfos, setEmailInfos] = useState({
@@ -60,15 +59,20 @@ const Footer = ({ selectedComics }) => {
   };
 
   return (
-    <footer>
+    <footer className="flex w-full justify-center border-t border-line p-[30px]">
       {selectedComics.length > 0 ? (
-        <form className="form" id="contact-form">
+        <form className="flex flex-col items-center" id="contact-form">
           <input
             onClick={() => handleSubmit()}
             type="button"
+            className="cursor-pointer bg-brand-dark p-[15px] font-bold uppercase text-white transition-colors duration-200 ease-in hover:bg-black"
             value="Enviar Selecionados por e-mail"
           />
-          <span className={`status_email ${emailInfos.statusSent && 'ativo'}`}>
+          <span
+            className={`mt-2.5 text-[#60df54] ${
+              emailInfos.statusSent ? 'block' : 'hidden'
+            }`}
+          >
             E-mail enviado com sucesso!
           </span>
         </form>

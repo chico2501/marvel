@@ -7,6 +7,9 @@ node_modules/
 # Build do React
 build/
 
+# CSS gerado pelo Tailwind
+front/src/styles/output.css
+
 # Logs
 *.log
 

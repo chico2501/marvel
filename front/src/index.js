@@ -1,12 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
-import { AppProvider } from './context/AppContext';
+import { AuthProvider } from './context/AuthContext';
 
-// O AppProvider fica acima do App para que o App possa ler o contexto.
+// O AuthProvider fica acima do App para que o App possa ler o contexto.
 ReactDOM.render(
-  <AppProvider>
+  <AuthProvider>
     <App />
-  </AppProvider>,
+  </AuthProvider>,
   document.getElementById('root')
 );
