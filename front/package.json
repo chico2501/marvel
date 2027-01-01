@@ -6,7 +6,6 @@
     "axios": "^0.21.1",
     "emailjs-com": "^2.6.4",
     "html-react-parser": "^1.2.4",
-    "immer": "^5.0.0",
     "polished": "^4.1.1",
     "prop-types": "^15.7.2",
     "react": "^17.0.1",
@@ -14,8 +13,7 @@
     "react-icons": "^4.2.0",
     "react-modal": "^3.12.1",
     "react-router-dom": "^5.2.0",
-    "react-scripts": "^4.0.3",
-    "redux": "^4.0.5"
+    "react-scripts": "^4.0.3"
   },
   "scripts": {
     "css:build": "tailwindcss -i ./src/styles/tailwind.css -o ./src/styles/output.css --minify",

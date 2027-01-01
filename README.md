@@ -4,24 +4,38 @@ Catálogo de campeões do League of Legends. Os dados ficam no MongoDB e são im
 
 ### Tecnologias
 
-React JS, JavaScript, SASS, consumo da API via Axios.
+**Front-end (`front/`):** React 17, JavaScript e TypeScript, Tailwind CSS 3, React Router 5, Axios e EmailJS.
+
+**Back-end (`server/`):** Node.js, Express 5, MongoDB com Mongoose e Zod.
+
+**Autenticação:** JWT (access e refresh token), login com Google (Passport) e com Microsoft (MSAL), senhas com bcrypt.
 
 ### Instalação
+
+Pré-requisitos: MongoDB rodando em `localhost:27017`, Node.js 16 para o `front/` e uma versão atual do Node.js para o `server/`.
+
 1 - Clone o repositório em uma pasta.
 
-2 - Execute o comando "yarn install" ou "npm install" para instalar as dependências
+2 - Em `server/` e em `front/`, copie o `.env.example` para `.env` e preencha os valores.
 
-3 - Após a instação, execute o comando "yarn start"
+3 - Execute o comando "npm install" em cada uma das duas pastas.
 
+4 - Em `server/`, execute "npm run import:champions" para importar os campeões e "npm run dev" para iniciar a API.
 
-### Demo
-
-A demonstração do site está hospedada no netlify.com. Link de acesso: https://affectionate-hamilton-9b925b.netlify.app/
-
-O envio de e-mail está utilizando o serviço do EmailJS. Foi configurado a forma mais básica dele, sem server-side. Porém está indisponível no momento.
-
+5 - Em `front/`, em outro terminal, execute "npm start".
 
 ### Updates
+
+01-01-2027 - Página de perfil, com definição de senha, e logout no cabeçalho. Remoção do Redux e do Immer, que não eram usados.
+
+30-12-2026 - Telas de login e cadastro, rotas privadas e migração dos estilos de SASS para Tailwind CSS.
+
+27-12-2026 - Projeto renomeado para Projeto LOL e importação de campeões.
+
+26-12-2026 - Login com Google e Microsoft.
+
+25-12-2026 - Autenticação com JWT (access e refresh token).
+
 12-03-2021 - Correção do bug da seleção do comics e inclusão da font Roboto.
 
 11-03-2021 - Correção da autenticação de envio de e-mail no EmailJS.
