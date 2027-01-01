@@ -60,5 +60,17 @@ module.exports = {
         '@typescript-eslint/explicit-module-boundary-types': 'off',
       },
     },
+    {
+      // Testes: globais do Jest e bibliotecas de devDependencies.
+      files: ['src/**/*.test.*', 'src/setupTests.js', 'src/test/**'],
+      env: { jest: true },
+      rules: {
+        'import/no-extraneous-dependencies': [
+          'error',
+          { devDependencies: true },
+        ],
+        'react/jsx-props-no-spreading': 'off',
+      },
+    },
   ],
 };

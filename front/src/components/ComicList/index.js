@@ -2,12 +2,7 @@
 import React from 'react';
 import Card from '../Card';
 
-const ComicList = ({
-  searchResults,
-  selectedComics,
-  handleComic,
-  openModal,
-}) => (
+const ComicList = ({ searchResults, selectedComics, handleComic }) => (
   <ul className="flex w-full max-w-[1190px] flex-wrap">
     {searchResults.map((comic) => (
       <Card
@@ -15,7 +10,6 @@ const ComicList = ({
         comic={comic}
         handleComic={handleComic}
         selectedComics={selectedComics}
-        openModal={openModal}
       />
     ))}
   </ul>
