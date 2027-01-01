@@ -2,7 +2,7 @@
 import React from 'react';
 import { MdFavorite } from 'react-icons/md';
 
-const Card = ({ comic, handleComic, openModal, selectedComics }) => {
+const Card = ({ comic, handleComic, selectedComics }) => {
   const statusCard = selectedComics.find((c) => c.id === comic.id);
 
   return (
@@ -15,9 +15,7 @@ const Card = ({ comic, handleComic, openModal, selectedComics }) => {
         <img
           src={`${comic.thumbnail.path}.${comic.thumbnail.extension}`}
           alt={comic.title}
-          className="max-h-[200px] cursor-pointer border border-[#666] transition-colors duration-200 ease-in hover:border-white"
-          onClick={() => openModal(comic.id)}
-          aria-hidden="true"
+          className="max-h-[200px] border border-[#666]"
         />
         <h3 className="my-5 text-center text-lg font-bold uppercase">
           {comic.title}

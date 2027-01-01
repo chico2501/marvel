@@ -4,11 +4,13 @@ Catálogo de campeões do League of Legends. Os dados ficam no MongoDB e são im
 
 ### Tecnologias
 
-**Front-end (`front/`):** React 17, JavaScript e TypeScript, Tailwind CSS 3, React Router 5, Axios e EmailJS.
+**Front-end (`front/`):** React 17, JavaScript e TypeScript, Tailwind CSS 3, React Router 5 e Axios.
 
 **Back-end (`server/`):** Node.js, Express 5, MongoDB com Mongoose e Zod.
 
 **Autenticação:** JWT (access e refresh token), login com Google (Passport) e com Microsoft (MSAL), senhas com bcrypt.
+
+**Testes (`front/`):** Jest e React Testing Library.
 
 ### Instalação
 
@@ -24,9 +26,11 @@ Pré-requisitos: MongoDB rodando em `localhost:27017`, Node.js 16 para o `front/
 
 5 - Em `front/`, em outro terminal, execute "npm start".
 
+6 - Para rodar os testes do front-end, execute "npm test" em `front/`.
+
 ### Updates
 
-01-01-2027 - Página de perfil, com definição de senha, e logout no cabeçalho. Remoção do Redux e do Immer, que não eram usados.
+01-01-2027 - Página de perfil, com definição de senha, e logout no cabeçalho. Remoção do Redux e do Immer, que não eram usados. Testes unitários no front-end. Remoção do envio de e-mail (EmailJS) e do modal de detalhes.
 
 30-12-2026 - Telas de login e cadastro, rotas privadas e migração dos estilos de SASS para Tailwind CSS.
 

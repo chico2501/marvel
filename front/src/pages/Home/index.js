@@ -2,8 +2,6 @@ import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
 import SearchBar from '../../components/SearchBar';
 import ComicList from '../../components/ComicList';
-import Footer from '../../components/Footer';
-import Modal from '../../components/Modal';
 
 const Home = () => {
   const apikey = 'f38708c6ffe5dbdf2efe0c2c9aeda48b';
@@ -14,10 +12,6 @@ const Home = () => {
   const [searchResults, setSearchResults] = useState([]);
   const [searchStatus, setSearchStatus] = useState(false);
   const [selectedComics, setSelectedComics] = useState([]);
-  const [statusModal, setStatusModal] = useState({
-    status: false,
-    infos: null,
-  });
 
   const getComics = () => {
     api
@@ -42,7 +36,7 @@ const Home = () => {
       });
   };
 
-  const selectComic = (id, type) => {
+  const selectComic = (id) => {
     api
       .get(`comics/${id}`, {
         params: {
@@ -58,18 +52,7 @@ const Home = () => {
         return response.data;
       })
       .then((response) => {
-        const data = response.data.results;
-
-        if (type === 'select') {
-          setSelectedComics([...selectedComics, data[0]]);
-        } else {
-          setStatusModal({
-            status: true,
-            infos: data[0],
-          });
-        }
-
-        return data;
+        setSelectedComics([...selectedComics, response.data.results[0]]);
       });
   };
 
@@ -99,18 +82,7 @@ const Home = () => {
     if (selected) {
       newSelected = selectedComics.filter((c) => c.id !== id);
       setSelectedComics(newSelected);
-    } else selectComic(id, 'select');
-  };
-
-  const openModal = (id) => {
-    selectComic(id, 'modal');
-  };
-
-  const closeModal = () => {
-    setStatusModal({
-      status: false,
-      infos: null,
-    });
+    } else selectComic(id);
   };
 
   const searchComic = (e) => {
@@ -119,9 +91,6 @@ const Home = () => {
 
   return (
     <div className="flex flex-col items-center pt-[104px]">
-      {statusModal.status && (
-        <Modal statusModal={statusModal} closeModal={closeModal} />
-      )}
       <SearchBar
         searchStatus={searchStatus}
         searchTerm={searchTerm}
@@ -132,10 +101,7 @@ const Home = () => {
         searchResults={searchResults}
         selectedComics={selectedComics}
         handleComic={handleComic}
-        openModal={openModal}
       />
-
-      <Footer selectedComics={selectedComics} />
     </div>
   );
 };
