@@ -6,6 +6,7 @@ import AuthCallback from './pages/AuthCallback';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Profile from './pages/Profile';
 
 export default function Routes() {
   return (
@@ -15,6 +16,7 @@ export default function Routes() {
       <Route path="/auth/callback" component={AuthCallback} />
 
       <PrivateRoute path="/" exact component={Home} />
+      <PrivateRoute path="/profile" component={Profile} />
     </Switch>
   );
 }
