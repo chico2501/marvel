@@ -1,6 +1,6 @@
 const Champion = require('../models/Champion');
 
-const LIST_FIELDS = '_id riotId name title tags loadingUrl';
+const LIST_FIELDS = '-_id riotId name title tags loadingUrl';
 
 async function list(req, res) {
   const champions = await Champion.find()

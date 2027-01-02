@@ -1,5 +1,5 @@
 export interface Champion {
-  riotId: number;
+  riotId: string;
   name: string;
   title: string;
   tags: string[];

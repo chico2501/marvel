@@ -28,7 +28,7 @@ export default function ChampionCard({ champion }: ChampionsCardProps) {
         className="h-auto w-full"
       />
       <div className="flex flex-1 flex-col gap-1 p-3 text-center">
-        <h2 className="font font-bold uppercase">{name}</h2>
+        <h2 className="font-bold uppercase">{name}</h2>
         <p className="text-sm text-[#aaa]">{title}</p>
         <p className="mt-auto pt-1 text-xs text-[#aaa]">
           {tags.map((tag) => TAG_LABELS[tag]).join(' / ')}

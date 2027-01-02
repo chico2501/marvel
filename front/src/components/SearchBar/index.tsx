@@ -8,7 +8,7 @@ interface SearchBarProps {
 
 export function SearchBar({ value, onChange }: SearchBarProps) {
   return (
-    <div className="fixed top-[52px] z-[1] flex-h-[52px] w-full items-center justify-center gap-2 border-b border-line bg-surface p-2.5">
+    <div className="fixed top-[52px] z-[1] flex h-[52px] w-full items-center justify-center gap-2 border-b border-line bg-surface p-2.5">
       <MdSearch size={30} aria-hidden="true" />
       <input
         type="search"

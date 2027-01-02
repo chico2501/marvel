@@ -44,7 +44,7 @@ export default function Home() {
     normalizeText(champion.name).includes(term)
   );
 
-  const status = loading ? 'Carregando...' : 'Nenhum campão encontrado';
+  const status = loading ? 'Carregando...' : 'Nenhum campeão encontrado';
 
   return (
     <>
