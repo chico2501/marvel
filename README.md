@@ -30,6 +30,8 @@ Pré-requisitos: MongoDB rodando em `localhost:27017`, Node.js 16 para o `front/
 
 ### Updates
 
+02-01-2027 - Listagem dos campeões na página inicial, com busca por nome.
+
 01-01-2027 - Página de perfil, com definição de senha, e logout no cabeçalho. Remoção do Redux e do Immer, que não eram usados. Testes unitários no front-end. Remoção do envio de e-mail (EmailJS) e do modal de detalhes.
 
 30-12-2026 - Telas de login e cadastro, rotas privadas e migração dos estilos de SASS para Tailwind CSS.

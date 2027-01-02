@@ -7,5 +7,5 @@ body:
 auth:
   type: bearer
   credentials:
-    token: "{{accessToken}}}"
+    token: "{{accessToken}}"
 order: 1000
