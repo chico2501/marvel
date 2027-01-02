@@ -3,29 +3,9 @@ url: "{{baseUrl}}/champions"
 method: GET
 body:
   type: json
-  content: "{\r
-
-    \  \"champions\": [\r
-
-    \    {\r
-
-    \      \"riotId\": \"Aatrox\",\r
-
-    \      \"name\": \"Aatrox\",\r
-
-    \      \"title\": \"a Espada Darkin\",\r
-
-    \      \"tags\": [\"Fighter\"],\r
-
-    \      \"loadingUrl\": \"https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Aatrox_0.jpg\"\r
-
-    \    }\r
-
-    \  ]\r
-
-    }"
+  content: ""
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_089r}}"
+    token: "{{accessToken}}}"
 order: 1000

@@ -31,7 +31,7 @@ export default function ChampionCard({ champion }: ChampionsCardProps) {
         <h2 className="font-bold uppercase">{name}</h2>
         <p className="text-sm text-[#aaa]">{title}</p>
         <p className="mt-auto pt-1 text-xs text-[#aaa]">
-          {tags.map((tag) => TAG_LABELS[tag]).join(' / ')}
+          {tags.map((tag) => TAG_LABELS[tag] ?? tag).join(' / ')}
         </p>
       </div>
     </li>
